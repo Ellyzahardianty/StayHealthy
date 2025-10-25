@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsultasi Instan - StayHealthy</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/consultation.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header Navigation 
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>StayHealthy</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="index.html#services" class="nav-link">Layanan</a>
+                    <a href="doctors.html" class="nav-link">Dokter</a>
+                    <a href="#about" class="nav-link">Tentang</a>
+                    <a href="#contact" class="nav-link">Kontak</a>
+                </div>
+                
+                <div class="nav-auth">
+                    <button class="btn-secondary" onclick="openModal('loginModal')">Masuk</button>
+                    <button class="btn-primary" onclick="openModal('registerModal')">Daftar</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     Main Content 
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Konsultasi Instan</h1>
+                <p>Mulai konsultasi langsung dengan dokter online</p>
+            </div>
+
+             Consultation Form 
+            <div class="consultation-form-container">
+                <form id="consultationForm" class="consultation-form">
+                     Doctor Selection 
+                    <div class="form-section">
+                        <h3>Dokter yang Tersedia</h3>
+                        <div class="available-doctors" id="availableDoctors">
+                             Available doctors will be populated by JavaScript 
+                        </div>
+                    </div>
+
+                     Quick Consultation 
+                    <div class="form-section">
+                        <h3>Konsultasi Cepat</h3>
+                        <div class="form-group">
+                            <label for="quickSymptoms">Keluhan Utama</label>
+                            <textarea id="quickSymptoms" rows="3" placeholder="Jelaskan keluhan Anda secara singkat..." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="urgencyLevel">Tingkat Urgensi</label>
+                                <select id="urgencyLevel" required>
+                                    <option value="">Pilih Tingkat</option>
+                                    <option value="low">Rendah - Konsultasi Rutin</option>
+                                    <option value="medium">Sedang - Perlu Perhatian</option>
+                                    <option value="high">Tinggi - Segera</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="consultationType">Jenis Konsultasi</label>
+                                <select id="consultationType" required>
+                                    <option value="">Pilih Jenis</option>
+                                    <option value="chat">Chat</option>
+                                    <option value="voice">Voice Call</option>
+                                    <option value="video">Video Call</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                     Submit Button 
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">
+                            Mulai Konsultasi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/consultation.js"></script>
+</body>
+</html>

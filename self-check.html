@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemeriksaan Mandiri - StayHealthy</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/self-check.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header Navigation 
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>StayHealthy</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="index.html#services" class="nav-link">Layanan</a>
+                    <a href="doctors.html" class="nav-link">Dokter</a>
+                    <a href="self-check.html" class="nav-link active">Pemeriksaan Mandiri</a>
+                    <a href="#contact" class="nav-link">Kontak</a>
+                </div>
+                
+                <div class="nav-auth">
+                    <button class="btn-secondary" onclick="openModal('loginModal')">Masuk</button>
+                    <button class="btn-primary" onclick="openModal('registerModal')">Daftar</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     Main Content 
+    <main class="main-content">
+        <div class="container">
+             Welcome Section 
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-content">
+                    <h1>Pemeriksaan Mandiri</h1>
+                    <p>Cek gejala Anda dan dapatkan rekomendasi awal dari sistem AI kami. Pemeriksaan ini tidak menggantikan konsultasi dengan dokter profesional.</p>
+                    
+                    <div class="disclaimer">
+                        <div class="disclaimer-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="disclaimer-content">
+                            <h3>Penting untuk Diketahui</h3>
+                            <ul>
+                                <li>Hasil pemeriksaan ini hanya sebagai panduan awal</li>
+                                <li>Tidak menggantikan diagnosis medis profesional</li>
+                                <li>Segera konsultasi dengan dokter jika gejala serius</li>
+                                <li>Dalam keadaan darurat, hubungi layanan medis darurat</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="welcome-actions">
+                        <button class="btn-primary btn-large" onclick="startSelfCheck()">
+                            <i class="fas fa-play"></i>
+                            Mulai Pemeriksaan
+                        </button>
+                        <button class="btn-outline btn-large" onclick="viewHistory()">
+                            <i class="fas fa-history"></i>
+                            Riwayat Pemeriksaan
+                        </button>
+                    </div>
+                </div>
+                <div class="welcome-image">
+                    <img src="/placeholder.svg?height=400&width=500" alt="Self Check Illustration">
+                </div>
+            </div>
+
+             Self Check Form 
+            <div class="self-check-form" id="selfCheckForm" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <div class="progress-text" id="progressText">Langkah 1 dari 5</div>
+                </div>
+
+                 Step 1: Basic Information 
+                <div class="check-step active" id="step1">
+                    <div class="step-header">
+                        <h2>Informasi Dasar</h2>
+                        <p>Berikan informasi dasar tentang diri Anda</p>
+                    </div>
+                    <div class="step-content">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientAge">Usia</label>
+                                <input type="number" id="patientAge" min="1" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientGender">Jenis Kelamin</label>
+                                <select id="patientGender" required>
+                                    <option value="">Pilih</option>
+                                    <option value="male">Laki-laki</option>
+                                    <option value="female">Perempuan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="medicalHistory">Riwayat Penyakit (Opsional)</label>
+                            <textarea id="medicalHistory" rows="3" placeholder="Contoh: Diabetes, Hipertensi, Asma..."></textarea>
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-primary" onclick="nextStep(2)">Lanjut</button>
+                    </div>
+                </div>
+
+                 Step 2: Main Symptoms 
+                <div class="check-step" id="step2">
+                    <div class="step-header">
+                        <h2>Gejala Utama</h2>
+                        <p>Pilih gejala utama yang Anda rasakan</p>
+                    </div>
+                    <div class="step-content">
+                        <div class="symptoms-grid" id="mainSymptoms">
+                             Main symptoms will be populated by JavaScript 
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-secondary" onclick="prevStep(1)">Kembali</button>
+                        <button class="btn-primary" onclick="nextStep(3)">Lanjut</button>
+                    </div>
+                </div>
+
+                 Step 3: Additional Symptoms 
+                <div class="check-step" id="step3">
+                    <div class="step-header">
+                        <h2>Gejala Tambahan</h2>
+                        <p>Pilih gejala tambahan yang mungkin Anda rasakan</p>
+                    </div>
+                    <div class="step-content">
+                        <div class="symptoms-grid" id="additionalSymptoms">
+                             Additional symptoms will be populated by JavaScript 
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-secondary" onclick="prevStep(2)">Kembali</button>
+                        <button class="btn-primary" onclick="nextStep(4)">Lanjut</button>
+                    </div>
+                </div>
+
+                 Step 4: Severity and Duration 
+                <div class="check-step" id="step4">
+                    <div class="step-header">
+                        <h2>Tingkat Keparahan & Durasi</h2>
+                        <p>Berikan informasi tentang tingkat keparahan dan durasi gejala</p>
+                    </div>
+                    <div class="step-content">
+                        <div class="form-group">
+                            <label>Tingkat Keparahan Gejala</label>
+                            <div class="severity-scale">
+                                <input type="range" id="severityScale" min="1" max="10" value="5">
+                                <div class="scale-labels">
+                                    <span>Ringan (1)</span>
+                                    <span>Sedang (5)</span>
+                                    <span>Parah (10)</span>
+                                </div>
+                                <div class="scale-value" id="severityValue">5</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="symptomDuration">Durasi Gejala</label>
+                            <select id="symptomDuration" required>
+                                <option value="">Pilih durasi</option>
+                                <option value="less-than-day">Kurang dari 1 hari</option>
+                                <option value="1-3-days">1-3 hari</option>
+                                <option value="4-7-days">4-7 hari</option>
+                                <option value="1-2-weeks">1-2 minggu</option>
+                                <option value="more-than-2-weeks">Lebih dari 2 minggu</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="additionalInfo">Informasi Tambahan (Opsional)</label>
+                            <textarea id="additionalInfo" rows="3" placeholder="Ceritakan lebih detail tentang gejala yang Anda rasakan..."></textarea>
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-secondary" onclick="prevStep(3)">Kembali</button>
+                        <button class="btn-primary" onclick="nextStep(5)">Lanjut</button>
+                    </div>
+                </div>
+
+                 Step 5: Results 
+                <div class="check-step" id="step5">
+                    <div class="step-header">
+                        <h2>Hasil Pemeriksaan</h2>
+                        <p>Berikut adalah hasil analisis gejala Anda</p>
+                    </div>
+                    <div class="step-content">
+                        <div class="results-container" id="resultsContainer">
+                             Results will be populated by JavaScript 
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-secondary" onclick="restartCheck()">Pemeriksaan Baru</button>
+                        <button class="btn-primary" onclick="saveResults()">Simpan Hasil</button>
+                    </div>
+                </div>
+            </div>
+
+             History Section 
+            <div class="history-section" id="historySection" style="display: none;">
+                <div class="section-header">
+                    <h2>Riwayat Pemeriksaan</h2>
+                    <button class="btn-primary" onclick="showWelcome()">
+                        <i class="fas fa-plus"></i>
+                        Pemeriksaan Baru
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                     History will be populated by JavaScript 
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/self-check.js"></script>
+</body>
+</html>

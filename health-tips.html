@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tips & Panduan Kesehatan - StayHealthy</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/health-tips.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header Navigation 
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>StayHealthy</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="index.html#services" class="nav-link">Layanan</a>
+                    <a href="doctors.html" class="nav-link">Dokter</a>
+                    <a href="health-tips.html" class="nav-link active">Tips Kesehatan</a>
+                    <a href="#contact" class="nav-link">Kontak</a>
+                </div>
+                
+                <div class="nav-auth">
+                    <button class="btn-secondary" onclick="openModal('loginModal')">Masuk</button>
+                    <button class="btn-primary" onclick="openModal('registerModal')">Daftar</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     Main Content 
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Tips & Panduan Kesehatan</h1>
+                <p>Informasi kesehatan terpercaya dari para ahli medis</p>
+            </div>
+
+             Featured Tips 
+            <section class="featured-tips">
+                <h2>Tips Unggulan</h2>
+                <div class="featured-grid" id="featuredTips">
+                     Featured tips will be populated by JavaScript 
+                </div>
+            </section>
+
+             Categories 
+            <section class="categories-section">
+                <h2>Kategori Kesehatan</h2>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="filterByCategory('general')">
+                        <div class="category-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Kesehatan Umum</h3>
+                        <p>Tips dasar untuk menjaga kesehatan sehari-hari</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('nutrition')">
+                        <div class="category-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h3>Nutrisi & Diet</h3>
+                        <p>Panduan makanan sehat dan gizi seimbang</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('exercise')">
+                        <div class="category-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3>Olahraga & Fitness</h3>
+                        <p>Tips olahraga dan aktivitas fisik</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('mental')">
+                        <div class="category-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Kesehatan Mental</h3>
+                        <p>Menjaga kesehatan jiwa dan pikiran</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('prevention')">
+                        <div class="category-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Pencegahan Penyakit</h3>
+                        <p>Tips mencegah berbagai penyakit</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('lifestyle')">
+                        <div class="category-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Gaya Hidup Sehat</h3>
+                        <p>Pola hidup sehat untuk kesejahteraan optimal</p>
+                    </div>
+                </div>
+            </section>
+
+             Search and Filter 
+            <section class="search-filter-section">
+                <div class="search-filter-container">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="tipsSearch" placeholder="Cari tips kesehatan...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="categoryFilter">
+                            <option value="">Semua Kategori</option>
+                            <option value="general">Kesehatan Umum</option>
+                            <option value="nutrition">Nutrisi & Diet</option>
+                            <option value="exercise">Olahraga & Fitness</option>
+                            <option value="mental">Kesehatan Mental</option>
+                            <option value="prevention">Pencegahan Penyakit</option>
+                            <option value="lifestyle">Gaya Hidup Sehat</option>
+                        </select>
+                        <select id="sortBy">
+                            <option value="newest">Terbaru</option>
+                            <option value="popular">Terpopuler</option>
+                            <option value="alphabetical">A-Z</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+             Tips Grid 
+            <section class="tips-section">
+                <div class="tips-grid" id="tipsGrid">
+                     Tips will be populated by JavaScript 
+                </div>
+            </section>
+
+             Quick Actions 
+            <section class="quick-actions">
+                <div class="action-card" onclick="window.location.href='self-check.html'">
+                    <div class="action-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Pemeriksaan Mandiri</h3>
+                    <p>Cek gejala dan dapatkan rekomendasi awal</p>
+                    <button class="btn-primary">Mulai Pemeriksaan</button>
+                </div>
+                <div class="action-card" onclick="window.location.href='appointment.html'">
+                    <div class="action-icon">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <h3>Konsultasi Dokter</h3>
+                    <p>Buat janji temu dengan dokter spesialis</p>
+                    <button class="btn-secondary">Buat Janji</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+     Tip Detail Modal 
+    <div id="tipDetailModal" class="modal">
+        <div class="modal-content tip-modal">
+            <div class="modal-header">
+                <h3 id="tipModalTitle">Detail Tips</h3>
+                <span class="close" onclick="closeModal('tipDetailModal')">&times;</span>
+            </div>
+            <div class="tip-detail-content" id="tipDetailContent">
+                 Tip details will be populated by JavaScript 
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/health-tips.js"></script>
+</body>
+</html>

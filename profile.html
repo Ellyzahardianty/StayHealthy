@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - StayHealthy</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/profile.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header Navigation 
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>StayHealthy</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="index.html#services" class="nav-link">Layanan</a>
+                    <a href="doctors.html" class="nav-link">Dokter</a>
+                    <a href="profile.html" class="nav-link active">Profil</a>
+                    <a href="#contact" class="nav-link">Kontak</a>
+                </div>
+                
+                <div class="nav-auth">
+                    <div class="user-menu">
+                        <span id="userGreeting">Halo, User</span>
+                        <button class="btn-secondary" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     Main Content 
+    <main class="main-content">
+        <div class="container">
+            <div class="profile-layout">
+                 Sidebar Navigation 
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <img id="profileAvatar" src="/placeholder.svg?height=100&width=100" alt="Profile Avatar">
+                            <button class="avatar-edit-btn" onclick="changeAvatar()">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <h3 id="profileName">Nama User</h3>
+                        <p id="profileEmail">user@email.com</p>
+                    </div>
+                    
+                    <nav class="profile-nav">
+                        <a href="#personal-info" class="profile-nav-link active" onclick="showSection('personal-info')">
+                            <i class="fas fa-user"></i>
+                            Informasi Pribadi
+                        </a>
+                        <a href="#medical-history" class="profile-nav-link" onclick="showSection('medical-history')">
+                            <i class="fas fa-file-medical"></i>
+                            Riwayat Medis
+                        </a>
+                        <a href="#appointments" class="profile-nav-link" onclick="showSection('appointments')">
+                            <i class="fas fa-calendar-check"></i>
+                            Janji Temu
+                        </a>
+                        <a href="#medical-reports" class="profile-nav-link" onclick="showSection('medical-reports')">
+                            <i class="fas fa-file-alt"></i>
+                            Laporan Medis
+                        </a>
+                        <a href="#settings" class="profile-nav-link" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i>
+                            Pengaturan
+                        </a>
+                    </nav>
+                </div>
+
+                 Main Content Area 
+                <div class="profile-content">
+                     Personal Information Section 
+                    <div id="personal-info" class="profile-section active">
+                        <div class="section-header">
+                            <h2>Informasi Pribadi</h2>
+                            <button class="btn-primary" onclick="editPersonalInfo()">
+                                <i class="fas fa-edit"></i>
+                                Edit
+                            </button>
+                        </div>
+                        
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Nama Lengkap</label>
+                                <span id="displayName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Email</label>
+                                <span id="displayEmail">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Nomor Telepon</label>
+                                <span id="displayPhone">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Tanggal Lahir</label>
+                                <span id="displayBirthDate">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Jenis Kelamin</label>
+                                <span id="displayGender">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Alamat</label>
+                                <span id="displayAddress">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Golongan Darah</label>
+                                <span id="displayBloodType">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Kontak Darurat</label>
+                                <span id="displayEmergencyContact">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                     Medical History Section 
+                    <div id="medical-history" class="profile-section">
+                        <div class="section-header">
+                            <h2>Riwayat Medis</h2>
+                            <button class="btn-primary" onclick="addMedicalRecord()">
+                                <i class="fas fa-plus"></i>
+                                Tambah Riwayat
+                            </button>
+                        </div>
+                        
+                        <div class="medical-records" id="medicalRecords">
+                             Medical records will be populated by JavaScript 
+                        </div>
+                    </div>
+
+                     Appointments Section 
+                    <div id="appointments" class="profile-section">
+                        <div class="section-header">
+                            <h2>Janji Temu Saya</h2>
+                            <button class="btn-primary" onclick="window.location.href='appointment.html'">
+                                <i class="fas fa-plus"></i>
+                                Buat Janji Baru
+                            </button>
+                        </div>
+                        
+                        <div class="appointments-list" id="profileAppointmentsList">
+                             Appointments will be populated by JavaScript 
+                        </div>
+                    </div>
+
+                     Medical Reports Section 
+                    <div id="medical-reports" class="profile-section">
+                        <div class="section-header">
+                            <h2>Laporan Medis</h2>
+                            <button class="btn-primary" onclick="uploadReport()">
+                                <i class="fas fa-upload"></i>
+                                Upload Laporan
+                            </button>
+                        </div>
+                        
+                        <div class="reports-grid" id="medicalReports">
+                             Medical reports will be populated by JavaScript 
+                        </div>
+                    </div>
+
+                     Settings Section 
+                    <div id="settings" class="profile-section">
+                        <div class="section-header">
+                            <h2>Pengaturan</h2>
+                        </div>
+                        
+                        <div class="settings-groups">
+                            <div class="settings-group">
+                                <h3>Notifikasi</h3>
+                                <div class="setting-item">
+                                    <label class="switch">
+                                        <input type="checkbox" id="emailNotifications" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <div class="setting-info">
+                                        <span>Notifikasi Email</span>
+                                        <p>Terima notifikasi janji temu dan pengingat via email</p>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="switch">
+                                        <input type="checkbox" id="smsNotifications">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <div class="setting-info">
+                                        <span>Notifikasi SMS</span>
+                                        <p>Terima notifikasi via SMS</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3>Privasi</h3>
+                                <div class="setting-item">
+                                    <label class="switch">
+                                        <input type="checkbox" id="shareData">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <div class="setting-info">
+                                        <span>Bagikan Data untuk Penelitian</span>
+                                        <p>Izinkan data anonim digunakan untuk penelitian medis</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-group">
+                                <h3>Keamanan</h3>
+                                <button class="btn-outline" onclick="changePassword()">
+                                    <i class="fas fa-key"></i>
+                                    Ubah Password
+                                </button>
+                                <button class="btn-outline" onclick="enable2FA()">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Aktifkan 2FA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+     Edit Personal Info Modal 
+    <div id="editPersonalInfoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Informasi Pribadi</h3>
+                <span class="close" onclick="closeModal('editPersonalInfoModal')">&times;</span>
+            </div>
+            <form id="editPersonalInfoForm" class="edit-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editName">Nama Lengkap</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Nomor Telepon</label>
+                        <input type="tel" id="editPhone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editBirthDate">Tanggal Lahir</label>
+                        <input type="date" id="editBirthDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="editGender">Jenis Kelamin</label>
+                        <select id="editGender">
+                            <option value="">Pilih</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editAddress">Alamat</label>
+                    <textarea id="editAddress" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editBloodType">Golongan Darah</label>
+                        <select id="editBloodType">
+                            <option value="">Pilih</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="AB">AB</option>
+                            <option value="O">O</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmergencyContact">Kontak Darurat</label>
+                        <input type="tel" id="editEmergencyContact">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('editPersonalInfoModal')">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+     Add Medical Record Modal 
+    <div id="addMedicalRecordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Riwayat Medis</h3>
+                <span class="close" onclick="closeModal('addMedicalRecordModal')">&times;</span>
+            </div>
+            <form id="addMedicalRecordForm" class="edit-form">
+                <div class="form-group">
+                    <label for="recordDate">Tanggal</label>
+                    <input type="date" id="recordDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="recordType">Jenis Pemeriksaan</label>
+                    <select id="recordType" required>
+                        <option value="">Pilih Jenis</option>
+                        <option value="Konsultasi Umum">Konsultasi Umum</option>
+                        <option value="Medical Check-up">Medical Check-up</option>
+                        <option value="Pemeriksaan Spesialis">Pemeriksaan Spesialis</option>
+                        <option value="Laboratorium">Tes Laboratorium</option>
+                        <option value="Radiologi">Pemeriksaan Radiologi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="recordDoctor">Dokter</label>
+                    <input type="text" id="recordDoctor" required>
+                </div>
+                <div class="form-group">
+                    <label for="recordDiagnosis">Diagnosis</label>
+                    <textarea id="recordDiagnosis" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="recordTreatment">Pengobatan</label>
+                    <textarea id="recordTreatment" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="recordNotes">Catatan Tambahan</label>
+                    <textarea id="recordNotes" rows="2"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addMedicalRecordModal')">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Simpan Riwayat
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/profile.js"></script>
+</body>
+</html>

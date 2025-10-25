@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Dokter - StayHealthy</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/doctors.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header Navigation 
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>StayHealthy</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="index.html#services" class="nav-link">Layanan</a>
+                    <a href="doctors.html" class="nav-link active">Dokter</a>
+                    <a href="#about" class="nav-link">Tentang</a>
+                    <a href="#contact" class="nav-link">Kontak</a>
+                </div>
+                
+                <div class="nav-auth">
+                    <button class="btn-secondary" onclick="openModal('loginModal')">Masuk</button>
+                    <button class="btn-primary" onclick="openModal('registerModal')">Daftar</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     Main Content 
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Temukan Dokter Terpercaya</h1>
+                <p>Pilih dari lebih dari 500 dokter berpengalaman di berbagai spesialisasi</p>
+            </div>
+
+             Search and Filter 
+            <div class="search-section">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="doctorSearch" placeholder="Cari nama dokter atau spesialisasi...">
+                </div>
+                
+                <div class="filter-section">
+                    <select id="specializationFilter">
+                        <option value="">Semua Spesialisasi</option>
+                        <option value="Umum">Dokter Umum</option>
+                        <option value="Anak">Dokter Anak</option>
+                        <option value="Jantung">Kardiologi</option>
+                        <option value="Kulit">Dermatologi</option>
+                        <option value="Mata">Mata</option>
+                        <option value="Gigi">Gigi</option>
+                    </select>
+                    
+                    <select id="availabilityFilter">
+                        <option value="">Semua Waktu</option>
+                        <option value="available">Tersedia Hari Ini</option>
+                        <option value="online">Online Sekarang</option>
+                    </select>
+                </div>
+            </div>
+
+             Doctors Grid 
+            <div class="doctors-grid" id="doctorsGrid">
+                 Doctors will be populated by JavaScript 
+            </div>
+        </div>
+    </main>
+
+     Doctor Detail Modal 
+    <div id="doctorModal" class="modal">
+        <div class="modal-content doctor-modal">
+            <div class="modal-header">
+                <h3 id="doctorModalTitle">Detail Dokter</h3>
+                <span class="close" onclick="closeModal('doctorModal')">&times;</span>
+            </div>
+            <div class="doctor-modal-body" id="doctorModalBody">
+                 Doctor details will be populated by JavaScript 
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/doctors.js"></script>
+</body>
+</html>

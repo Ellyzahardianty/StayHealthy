@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Janji Temu - StayHealthy</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/appointment.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header Navigation 
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>StayHealthy</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Beranda</a>
+                    <a href="index.html#services" class="nav-link">Layanan</a>
+                    <a href="doctors.html" class="nav-link">Dokter</a>
+                    <a href="#about" class="nav-link">Tentang</a>
+                    <a href="#contact" class="nav-link">Kontak</a>
+                </div>
+                
+                <div class="nav-auth">
+                    <button class="btn-secondary" onclick="openModal('loginModal')">Masuk</button>
+                    <button class="btn-primary" onclick="openModal('registerModal')">Daftar</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+     Main Content 
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Buat Janji Temu</h1>
+                <p>Jadwalkan konsultasi dengan dokter pilihan Anda</p>
+            </div>
+
+             Appointment Form 
+            <div class="appointment-form-container">
+                <form id="appointmentForm" class="appointment-form">
+                     Doctor Selection 
+                    <div class="form-section">
+                        <h3>Pilih Dokter</h3>
+                        <div class="selected-doctor" id="selectedDoctor">
+                             Doctor info will be populated by JavaScript 
+                        </div>
+                        <button type="button" class="btn-outline" onclick="window.location.href='doctors.html'">
+                            Ganti Dokter
+                        </button>
+                    </div>
+
+                     Patient Information 
+                    <div class="form-section">
+                        <h3>Informasi Pasien</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName">Nama Lengkap</label>
+                                <input type="text" id="patientName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAge">Usia</label>
+                                <input type="number" id="patientAge" min="1" max="120" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientPhone">Nomor Telepon</label>
+                                <input type="tel" id="patientPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientEmail">Email</label>
+                                <input type="email" id="patientEmail" required>
+                            </div>
+                        </div>
+                    </div>
+
+                     Appointment Details 
+                    <div class="form-section">
+                        <h3>Detail Janji Temu</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointmentDate">Tanggal</label>
+                                <input type="date" id="appointmentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Waktu</label>
+                                <select id="appointmentTime" required>
+                                    <option value="">Pilih Waktu</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentType">Jenis Konsultasi</label>
+                            <select id="appointmentType" required>
+                                <option value="">Pilih Jenis</option>
+                                <option value="consultation">Konsultasi Umum</option>
+                                <option value="checkup">Medical Check-up</option>
+                                <option value="followup">Follow-up</option>
+                                <option value="emergency">Darurat</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="symptoms">Keluhan/Gejala</label>
+                            <textarea id="symptoms" rows="4" placeholder="Jelaskan keluhan atau gejala yang Anda alami..."></textarea>
+                        </div>
+                    </div>
+
+                     Payment Information 
+                    <div class="form-section">
+                        <h3>Informasi Pembayaran</h3>
+                        <div class="payment-summary">
+                            <div class="payment-item">
+                                <span>Biaya Konsultasi</span>
+                                <span id="consultationFee">Rp 0</span>
+                            </div>
+                            <div class="payment-item">
+                                <span>Biaya Admin</span>
+                                <span>Rp 5.000</span>
+                            </div>
+                            <div class="payment-item total">
+                                <span>Total</span>
+                                <span id="totalFee">Rp 5.000</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentMethod">Metode Pembayaran</label>
+                            <select id="paymentMethod" required>
+                                <option value="">Pilih Metode</option>
+                                <option value="transfer">Transfer Bank</option>
+                                <option value="ewallet">E-Wallet</option>
+                                <option value="credit">Kartu Kredit</option>
+                            </select>
+                        </div>
+                    </div>
+
+                     Submit Button 
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary btn-large">
+                            Buat Janji Temu
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+             My Appointments Section 
+            <div class="my-appointments">
+                <h2>Janji Temu Saya</h2>
+                <div class="appointments-list" id="appointmentsList">
+                     Appointments will be populated by JavaScript 
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/appointment.js"></script>
+</body>
+</html>
